@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GrowTech — Sistema de Gestão de Vendas</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+
+<body>
+<div class="app">
+
+  <!-- ═══════════════ SIDEBAR ═══════════════ -->
+  <aside class="sidebar">
+
+    <div class="sb-brand">
+      <svg class="sb-logo" viewBox="0 0 30 30" fill="none">
+        <defs>
+          <linearGradient id="lg1" x1="3" y1="6" x2="22" y2="24" gradientUnits="userSpaceOnUse">
+            <stop offset="0%"   stop-color="#00E896"/>
+            <stop offset="100%" stop-color="#0077EE"/>
+          </linearGradient>
+          <linearGradient id="lg2" x1="9" y1="3" x2="21" y2="12" gradientUnits="userSpaceOnUse">
+            <stop offset="0%"   stop-color="#00F0A0"/>
+            <stop offset="100%" stop-color="#00AAFF"/>
+          </linearGradient>
+        </defs>
+        <circle cx="15" cy="18" r="8" stroke="url(#lg1)" stroke-width="1.8" fill="none"/>
+        <rect x="11.5" y="15.5" width="2.5" height="5"   rx="0.8" fill="url(#lg1)"/>
+        <rect x="15.5" y="13"   width="2.5" height="7.5" rx="0.8" fill="url(#lg1)"/>
+        <path d="M10 13 L15 7 L21 4" stroke="url(#lg2)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M18 4 L21 4 L21 7" stroke="url(#lg2)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="sb-brand-name">Grow<span class="sb-brand-tech">Tech</span></span>
+    </div>
+
+    <div class="sb-divider"></div>
+    <div class="sb-section">Principal</div>
+
+    <div class="sb-item active" data-screen="dashboard" onclick="navigate(this)">
+      <svg viewBox="0 0 24 24">
+        <rect x="3"  y="3"  width="7" height="7" rx="1"/>
+        <rect x="14" y="3"  width="7" height="7" rx="1"/>
+        <rect x="3"  y="14" width="7" height="7" rx="1"/>
+        <rect x="14" y="14" width="7" height="7" rx="1"/>
+      </svg>
+      Dashboard
+    </div>
+
+    <div class="sb-item" data-screen="pedidos" onclick="navigate(this)">
+      <svg viewBox="0 0 24 24">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="8" y1="13" x2="16" y2="13"/>
+        <line x1="8" y1="17" x2="16" y2="17"/>
+      </svg>
+      Pedidos
+      <span class="sb-badge">12</span>
+    </div>
+
+    <div class="sb-item" data-screen="clientes" onclick="navigate(this)">
+      <svg viewBox="0 0 24 24">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+      </svg>
+      Clientes
+    </div>
+
+    <div class="sb-item" data-screen="novopedido" onclick="navigate(this)">
+      <svg viewBox="0 0 24 24">
+        <line x1="12" y1="5"  x2="12" y2="19"/>
+        <line x1="5"  y1="12" x2="19" y2="12"/>
+      </svg>
+      Novo pedido
+    </div>
+
+    <div class="sb-item" data-screen="novocliente" onclick="navigate(this)">
+      <svg viewBox="0 0 24 24">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <line x1="19" y1="8" x2="19" y2="14"/>
+        <line x1="16" y1="11" x2="22" y2="11"/>
+      </svg>
+      Novo cliente
+    </div>
+
+    <div class="sb-divider sb-divider--spaced"></div>
+    <div class="sb-section">Radar IA</div>
+
+    <div class="sb-item" data-screen="radar-novabusca" onclick="navigate(this)">
+      <svg viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="6"/>
+        <line x1="14.5" y1="14.5" x2="20" y2="20"/>
+        <path d="M20 3 L20.7 5.3 L23 6 L20.7 6.7 L20 9 L19.3 6.7 L17 6 L19.3 5.3 Z"/>
+      </svg>
+      Nova busca
+    </div>
+
+    <div class="sb-item" data-screen="radar-pedido" onclick="navigate(this)">
+      <svg viewBox="0 0 24 24">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <circle cx="11.5" cy="14.5" r="2.5"/>
+        <line x1="13.5" y1="16.5" x2="16" y2="19"/>
+      </svg>
+      Buscar por pedido
+    </div>
+
+    <div class="sb-item" data-screen="radar-salvas" onclick="navigate(this)">
+      <svg viewBox="0 0 24 24">
+        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+      </svg>
+      Buscas salvas
+    </div>
+
+    <div class="sb-item" data-screen="radar-alertas" onclick="navigate(this)">
+      <svg viewBox="0 0 24 24">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+      </svg>
+      Alertas
+    </div>
+
+    <div class="sb-divider sb-divider--spaced"></div>
+    <div class="sb-section">Sistema</div>
+
+    <div class="sb-item" data-screen="notificacoes" onclick="navigate(this)">
+      <svg viewBox="0 0 24 24">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </svg>
+      Notificações
+      <span class="sb-badge">4</span>
+    </div>
+
+    <div class="sb-item">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+      Configurações
+    </div>
+
+    <div class="sb-bottom">
+      <div class="sb-user">
+        <div class="avatar">RL</div>
+        <div>
+          <div class="sb-uname">Rafael Lima</div>
+          <div class="sb-urole">Gerente de Vendas</div>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ═══════════════ MAIN ═══════════════ -->
+  <div class="main">
+
+    <header class="topbar">
+      <div class="tb-title" id="tb-title">Dashboard</div>
+      <div class="tb-right">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" placeholder="Buscar pedidos, clientes..." />
+        </div>
+        <div class="icon-btn" onclick="navigate(document.querySelector('[data-screen=notificacoes]'))">
+          <svg viewBox="0 0 24 24">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <div class="notif-dot"></div>
+        </div>
+        <div class="avatar" style="cursor:pointer;">RL</div>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- ─── Dashboard ─── -->
+      <section class="screen active" id="s-dashboard">
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-lbl">Faturamento mês</div>
+            <div class="kpi-val">R$&nbsp;284k</div>
+            <div class="kpi-sub up">↑ 14% vs mês anterior</div>
+            <div class="progress-wrap">
+              <div class="progress-bar"><div class="progress-fill" style="width:76%"></div></div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">Pedidos abertos</div>
+            <div class="kpi-val">147</div>
+            <div class="kpi-sub down">↓ 3% vs ontem</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">Ticket médio</div>
+            <div class="kpi-val">R$&nbsp;1.932</div>
+            <div class="kpi-sub up">↑ 8% vs mês anterior</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">Meta do mês</div>
+            <div class="kpi-val">76%</div>
+            <div class="kpi-sub neu">R$ 216k / R$ 300k</div>
+            <div class="progress-wrap">
+              <div class="progress-bar"><div class="progress-fill" style="width:76%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="card">
+            <div class="card-hd">
+              <span class="card-title">Vendas por mês (R$ mil)</span>
+              <span class="card-action">2025 ▾</span>
+            </div>
+            <div class="bar-chart" id="bar-chart"></div>
+          </div>
+          <div class="card">
+            <div class="card-hd"><span class="card-title">Canais de venda</span></div>
+            <div class="donut-wrap">
+              <canvas id="donut" width="108" height="108"></canvas>
+              <div class="donut-legend">
+                <div class="leg-item"><div class="leg-dot" style="background:#00C87A"></div>Site<span class="leg-pct">42%</span></div>
+                <div class="leg-item"><div class="leg-dot" style="background:#0099EE"></div>WhatsApp<span class="leg-pct">31%</span></div>
+                <div class="leg-item"><div class="leg-dot" style="background:#FAC775"></div>Telefone<span class="leg-pct">18%</span></div>
+                <div class="leg-item"><div class="leg-dot" style="background:#283048"></div>Outros<span class="leg-pct">9%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tbl-wrap">
+          <div class="tbl-hd">
+            <span class="card-title">Últimos pedidos</span>
+            <a class="card-action" onclick="navigate(document.querySelector('[data-screen=pedidos]'))">Ver todos →</a>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:90px;">Pedido</th>
+                <th>Cliente</th>
+                <th style="width:100px;">Valor</th>
+                <th style="width:100px;">Status</th>
+                <th style="width:110px;">Data</th>
+              </tr>
+            </thead>
+            <tbody id="dash-tbl-body"></tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <!-- ─── Pedidos ─── -->
+      <section class="screen" id="s-pedidos">
+        <div class="tbl-wrap">
+          <div class="tbl-hd">
+            <div class="tbl-filters">
+              <button class="filt-btn on" onclick="filtrar(this,'Todos')">Todos</button>
+              <button class="filt-btn"    onclick="filtrar(this,'Aprovado')">Aprovados</button>
+              <button class="filt-btn"    onclick="filtrar(this,'Pendente')">Pendentes</button>
+              <button class="filt-btn"    onclick="filtrar(this,'Cancelado')">Cancelados</button>
+            </div>
+            <button class="btn-primary btn-sm" onclick="navigate(document.querySelector('[data-screen=novopedido]'))">
+              + Novo pedido
+            </button>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:90px;">Pedido</th>
+                <th>Cliente</th>
+                <th style="width:130px;">Produto</th>
+                <th style="width:100px;">Valor</th>
+                <th style="width:100px;">Status</th>
+                <th style="width:110px;">Data</th>
+              </tr>
+            </thead>
+            <tbody id="ped-tbl-body"></tbody>
+          </table>
+          <div class="pagination">
+            <span class="pg-info">Mostrando 1–8 de 147 pedidos</span>
+            <div class="pg-btns">
+              <button class="pg-btn"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+              <button class="pg-btn on">1</button>
+              <button class="pg-btn">2</button>
+              <button class="pg-btn">3</button>
+              <button class="pg-btn"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── Clientes ─── -->
+      <section class="screen" id="s-clientes">
+        <div class="mini-kpis">
+          <div class="kpi-card">
+            <div class="kpi-lbl">Total clientes</div>
+            <div class="kpi-val">1.284</div>
+            <div class="kpi-sub up">↑ 22 novos este mês</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">Clientes ativos</div>
+            <div class="kpi-val">943</div>
+            <div class="kpi-sub neu">73% da base</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">Novos este mês</div>
+            <div class="kpi-val">38</div>
+            <div class="kpi-sub up">↑ 5% vs anterior</div>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <div class="tbl-hd">
+            <span class="card-title">Clientes</span>
+            <button class="btn-primary btn-sm" onclick="navigate(document.querySelector('[data-screen=novocliente]'))">+ Novo cliente</button>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th style="width:190px;">E-mail</th>
+                <th style="width:120px;">Cidade</th>
+                <th style="width:80px;">Pedidos</th>
+                <th style="width:110px;">Total gasto</th>
+              </tr>
+            </thead>
+            <tbody id="cli-tbl-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ─── Novo Pedido ─── -->
+      <section class="screen" id="s-novopedido">
+
+        <!-- Dados do pedido -->
+        <div class="card form-section">
+          <div class="form-section-title">Dados do pedido</div>
+
+          <div class="form-group form-group--last">
+            <label class="form-lbl">Buscar solicitante</label>
+            <input class="form-inp" type="text" id="busca-cliente"
+                   placeholder="Digite o nome ou CPF/CNPJ..."
+                   oninput="buscarCliente(this.value)" autocomplete="off" />
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-lbl">Cliente</label>
+              <input class="form-inp" type="text" id="campo-cliente" placeholder="Nome do cliente ou empresa..." />
+            </div>
+            <div class="form-group">
+              <label class="form-lbl">CPF / CNPJ</label>
+              <input class="form-inp" type="text" id="campo-doc" placeholder="00.000.000/0000-00" />
+            </div>
+            <div class="form-group">
+              <label class="form-lbl">Canal de venda</label>
+              <select class="form-sel">
+                <option>Site</option>
+                <option>WhatsApp</option>
+                <option>Telefone</option>
+                <option>Outros</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-lbl">Responsável</label>
+              <select class="form-sel">
+                <option>Rafael Lima</option>
+                <option>Ana Souza</option>
+                <option>Carlos Mendes</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group form-group--last">
+            <label class="form-lbl">Observações</label>
+            <textarea class="form-area" rows="3" placeholder="Notas internas sobre o pedido..."></textarea>
+          </div>
+        </div>
+
+        <!-- Dados da solicitação -->
+        <div class="card form-section">
+          <div class="form-section-title">Dados da solicitação</div>
+
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label class="form-lbl">Marca</label>
+              <input class="form-inp" type="text" placeholder="Ex: Toyota, Honda, BMW..." />
+            </div>
+            <div class="form-group">
+              <label class="form-lbl">Modelo</label>
+              <input class="form-inp" type="text" placeholder="Ex: Corolla, Civic..." />
+            </div>
+            <div class="form-group">
+              <label class="form-lbl">Versão</label>
+              <input class="form-inp" type="text" placeholder="Ex: XEi, Touring, LTZ..." />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-lbl">Ano desejado</label>
+              <input class="form-inp" type="text" placeholder="Ex: 2022/2023" />
+            </div>
+            <div class="form-group">
+              <label class="form-lbl">Valor máximo (R$)</label>
+              <input class="form-inp" type="text" placeholder="Ex: 80.000,00" />
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label class="form-lbl">Tipo de veículo</label>
+              <select class="form-sel">
+                <option value="">Selecionar...</option>
+                <option>Hatch</option>
+                <option>Sedan</option>
+                <option>SUV</option>
+                <option>Picape</option>
+                <option>Elétrico</option>
+                <option>Híbrido</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-lbl">Combustível</label>
+              <select class="form-sel">
+                <option value="">Selecionar...</option>
+                <option>Flex</option>
+                <option>Gasolina</option>
+                <option>Diesel</option>
+                <option>Elétrico</option>
+                <option>Híbrido</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-lbl">Câmbio</label>
+              <select class="form-sel">
+                <option value="">Selecionar...</option>
+                <option>Manual</option>
+                <option>Automático</option>
+                <option>CVT</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label class="form-lbl">Quilometragem máxima</label>
+              <input class="form-inp" type="text" placeholder="Ex: 50.000 km" />
+            </div>
+            <div class="form-group">
+              <label class="form-lbl">Cor preferida</label>
+              <input class="form-inp" type="text" placeholder="Ex: Prata, Branco..." />
+            </div>
+            <div class="form-group">
+              <label class="form-lbl">Quantidade de portas</label>
+              <select class="form-sel">
+                <option value="">Selecionar...</option>
+                <option>2 portas</option>
+                <option>4 portas</option>
+                <option>Indiferente</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:14px;">
+            <label class="form-lbl">Itens obrigatórios</label>
+            <input class="form-inp" type="text" placeholder="Ex: Ar-condicionado, câmera de ré, teto solar..." />
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label class="form-lbl">Finalidade do carro</label>
+              <select class="form-sel">
+                <option value="">Selecionar...</option>
+                <option>Cidade</option>
+                <option>Trabalho</option>
+                <option>Família</option>
+                <option>Viagem</option>
+                <option>Uber / App</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-lbl">Estado</label>
+              <select class="form-sel" id="sel-estado" onchange="carregarCidades(this.value)">
+                <option value="">Selecionar...</option>
+                <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+                <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+                <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+                <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+                <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+                <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+                <option>SP</option><option>SE</option><option>TO</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-lbl">Cidade</label>
+              <select class="form-sel" id="sel-cidade">
+                <option value="">Selecione o estado primeiro</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label class="form-lbl">Aceita financiamento?</label>
+              <select class="form-sel">
+                <option value="">Selecionar...</option>
+                <option>Sim</option>
+                <option>Não</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-lbl">Possui veículo na troca?</label>
+              <select class="form-sel">
+                <option value="">Selecionar...</option>
+                <option>Sim</option>
+                <option>Não</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-lbl">Urgência de compra</label>
+              <select class="form-sel">
+                <option value="">Selecionar...</option>
+                <option>Imediato</option>
+                <option>Até 30 dias</option>
+                <option>Pesquisa futura</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn-primary">Criar pedido</button>
+            <button class="btn-ghost" onclick="navigate(document.querySelector('[data-screen=pedidos]'))">Cancelar</button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ─── Novo Cliente ─── -->
+      <section class="screen" id="s-novocliente">
+        <div class="card form-section">
+          <div class="form-section-title">Dados do cliente</div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-lbl">Nome / Empresa</label>
+              <input class="form-inp" type="text" placeholder="Nome ou razão social..." />
+            </div>
+            <div class="form-group">
+              <label class="form-lbl">CNPJ / CPF</label>
+              <input class="form-inp" type="text" placeholder="00.000.000/0000-00" />
+            </div>
+            <div class="form-group">
+              <label class="form-lbl">E-mail</label>
+              <input class="form-inp" type="email" placeholder="contato@empresa.com.br" />
+            </div>
+            <div class="form-group">
+              <label class="form-lbl">Telefone</label>
+              <input class="form-inp" type="text" placeholder="(00) 00000-0000" />
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label class="form-lbl">Cidade</label>
+              <input class="form-inp" type="text" placeholder="São Paulo" />
+            </div>
+            <div class="form-group">
+              <label class="form-lbl">Estado</label>
+              <select class="form-sel">
+                <option value="">Selecionar...</option>
+                <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+                <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+                <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+                <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+                <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+                <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+                <option selected>SP</option><option>SE</option><option>TO</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-lbl">Responsável</label>
+              <select class="form-sel">
+                <option>Rafael Lima</option>
+                <option>Ana Souza</option>
+                <option>Carlos Mendes</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group form-group--last">
+            <label class="form-lbl">Observações</label>
+            <textarea class="form-area" rows="3" placeholder="Notas internas sobre o cliente..."></textarea>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn-primary">Cadastrar cliente</button>
+            <button class="btn-ghost" onclick="navigate(document.querySelector('[data-screen=clientes]'))">Cancelar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── Radar: Nova busca ─── -->
+      <section class="screen" id="s-radar-novabusca">
+        <div class="card" style="margin-bottom:14px;">
+          <div class="card-hd">
+            <span class="card-title">Busca inteligente com IA</span>
+            <span class="badge badge-blue">Beta</span>
+          </div>
+          <div class="form-group" style="margin-bottom:12px;">
+            <label class="form-lbl">Descreva o veículo que o cliente procura</label>
+            <div style="display:flex;gap:10px;">
+              <input class="form-inp" type="text" id="ia-busca-inp"
+                     placeholder="Ex: SUV automático, até R$ 90k, aceita financiamento, flex..." />
+              <button class="btn-primary" style="white-space:nowrap;" onclick="executarBuscaIA()">Buscar</button>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="filt-btn" onclick="preencherBuscaIA(this)">SUV até R$ 100k</button>
+            <button class="filt-btn" onclick="preencherBuscaIA(this)">Sedan automático, flex</button>
+            <button class="filt-btn" onclick="preencherBuscaIA(this)">Hatch econômico, até 50k km</button>
+            <button class="filt-btn" onclick="preencherBuscaIA(this)">Picape diesel 4x4</button>
+            <button class="filt-btn" onclick="preencherBuscaIA(this)">Elétrico ou híbrido</button>
+          </div>
+        </div>
+
+        <div id="ia-resultado">
+          <div class="empty">
+            <svg viewBox="0 0 24 24">
+              <circle cx="10" cy="10" r="6"/>
+              <line x1="14.5" y1="14.5" x2="20" y2="20"/>
+              <path d="M20 3 L20.7 5.3 L23 6 L20.7 6.7 L20 9 L19.3 6.7 L17 6 L19.3 5.3 Z"/>
+            </svg>
+            Descreva o que o cliente procura e a IA irá sugerir os pedidos mais compatíveis.
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── Radar: Buscar por pedido ─── -->
+      <section class="screen" id="s-radar-pedido">
+        <div class="card" style="margin-bottom:14px;">
+          <div class="card-hd">
+            <span class="card-title">Buscar por pedido</span>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <input class="form-inp" type="text" id="busca-pedido-inp"
+                   placeholder="Número do pedido, cliente ou CPF/CNPJ..." />
+            <button class="btn-primary" style="white-space:nowrap;" onclick="executarBuscaPedido()">Buscar</button>
+          </div>
+        </div>
+
+        <div id="busca-pedido-resultado">
+          <div class="empty">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <circle cx="11.5" cy="14.5" r="2.5"/>
+              <line x1="13.5" y1="16.5" x2="16" y2="19"/>
+            </svg>
+            Digite um número de pedido, nome ou CPF/CNPJ para encontrar solicitações.
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── Radar: Buscas salvas ─── -->
+      <section class="screen" id="s-radar-salvas">
+        <div class="tbl-wrap">
+          <div class="tbl-hd">
+            <span class="card-title">Buscas salvas</span>
+            <button class="btn-primary btn-sm" onclick="navigate(document.querySelector('[data-screen=radar-novabusca]'))">+ Nova busca</button>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Descrição</th>
+                <th style="width:130px;">Criada em</th>
+                <th style="width:100px;">Resultados</th>
+                <th style="width:100px;">Status</th>
+              </tr>
+            </thead>
+            <tbody id="salvas-tbl-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ─── Radar: Alertas ─── -->
+      <section class="screen" id="s-radar-alertas">
+        <div class="mini-kpis" style="grid-template-columns:repeat(3,1fr);margin-bottom:16px;">
+          <div class="kpi-card">
+            <div class="kpi-lbl">Alertas ativos</div>
+            <div class="kpi-val">3</div>
+            <div class="kpi-sub up">↑ 1 novo esta semana</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">Disparos hoje</div>
+            <div class="kpi-val">7</div>
+            <div class="kpi-sub neu">Última: há 22 min</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">Pedidos encontrados</div>
+            <div class="kpi-val">24</div>
+            <div class="kpi-sub up">↑ 12% vs semana anterior</div>
+          </div>
+        </div>
+
+        <div class="tbl-wrap">
+          <div class="tbl-hd">
+            <span class="card-title">Alertas configurados</span>
+            <button class="btn-primary btn-sm">+ Novo alerta</button>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Nome do alerta</th>
+                <th>Critério</th>
+                <th style="width:110px;">Último disparo</th>
+                <th style="width:100px;">Status</th>
+              </tr>
+            </thead>
+            <tbody id="alertas-tbl-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ─── Notificações ─── -->
+      <section class="screen" id="s-notificacoes">
+        <div class="notif-panel">
+          <div class="notif-panel-hd">
+            <span class="card-title">Notificações</span>
+            <span class="notif-clear" onclick="clearNotifs()">Marcar todas como lidas</span>
+          </div>
+          <div id="notif-list"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
